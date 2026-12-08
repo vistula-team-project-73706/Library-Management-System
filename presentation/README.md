@@ -11,6 +11,7 @@ Deadline: **Wednesday 9 December 2026, 23:59 (Warsaw time)** - `.pptx` with spea
 presentation/
 ├── README.md                     this file
 ├── Library-Management-System.pptx   final slides (with speaker notes)
+├── database-slides.pdf           database part slides (Jishnu)
 └── screenshots/                  images used in the slides
 ```
 

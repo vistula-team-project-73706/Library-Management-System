@@ -32,7 +32,8 @@
         </tr>
     </table>
 
-    <p class="actions">
+    <!-- div instead of p: a <p> cannot contain <form> elements -->
+    <div class="actions">
         <a th:href="@{/books/{id}/edit(id=${book.id})}" class="button">Edit</a>
 
         <form th:action="@{/books/{id}/availability(id=${book.id})}" method="post" class="inline">
@@ -46,7 +47,7 @@
         </form>
 
         <a th:href="@{/books}" class="button grey">Back to list</a>
-    </p>
+    </div>
 </div>
 
 <div th:replace="~{fragments/layout :: footer}"></div>

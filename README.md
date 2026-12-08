@@ -152,8 +152,9 @@ Library-Management-System/
 │   └── data.sql             Sample data
 ├── src/test/                JUnit tests
 ├── database/                schema.sql, sql-examples.sql
-├── docs/                    architecture.md, database-design.md
-├── screenshots/
+├── docs/                    architecture.md, database-design.md, database-presentation.md
+├── screenshots/             Screenshots of the application and of pgAdmin / psql
+├── presentation/            Slides and images for the team presentation
 ├── application-local.properties.example
 ├── pom.xml
 └── README.md
@@ -211,39 +212,122 @@ Then open **http://localhost:8080** in the browser.
 
 ## GitHub collaboration
 
-One shared repository: `Library-Management-System`.
+The team uses one shared repository:
+https://github.com/vistula-team-project-73706/Library-Management-System
+
+Aron created the repository and added Jishnu and Manuel as collaborators
+(Settings -> Collaborators -> Add people). Each student uses their own GitHub account.
+
+### Branches
+
+| Branch | Used by | Purpose |
+|---|---|---|
+| `main` | everyone | Working, tested version of the project |
+| `feature/mvc` | Aron | Controllers, services, Thymeleaf pages, README |
+| `feature/database` | Jishnu | Tables, SQL, database documentation |
+| `feature/jpa` | Manuel | Repositories, JPA, transactions, testing |
+
+### Daily workflow
 
 ```bash
-# first time
-git clone REPOSITORY_URL
+# first time only: download the project
+git clone https://github.com/vistula-team-project-73706/Library-Management-System.git
 cd Library-Management-System
 
-# before starting work
-git checkout main
+# 1. before starting work: switch to your branch and get the latest main
+git checkout feature/your-branch
 git pull origin main
-git checkout -b feature/your-branch      # or: git checkout feature/your-branch
 
-# after finishing a piece of work
+# 2. make your changes, then save them in a commit
 git add .
 git commit -m "Describe the changes"
-git push -u origin feature/your-branch
+
+# 3. upload the branch to GitHub
+git push origin feature/your-branch
 ```
 
-Then open a **Pull Request** on GitHub, ask a team member to review it, and merge it into `main`
-after approval. Branches used: `feature/mvc`, `feature/database`, `feature/jpa`.
+Then:
+
+4. On GitHub, open a **Pull Request** from your branch into `main`.
+5. Another team member reviews the changes ("Files changed" tab) and leaves comments if needed.
+6. After approval, the Pull Request is merged into `main`.
+
+### Pull Request or direct push?
+
+- Use a **Pull Request** for every change to the code, the database files or the documentation.
+  Someone else checks the change before it reaches `main`, so `main` always works.
+- Never push directly to `main`. Never commit `application-local.properties` or passwords.
+
+### What happens if two people edit the same file?
+
+Git can combine changes in **different parts** of the same file automatically.
+If two people change **the same lines**, Git cannot decide which version is correct and
+reports a **merge conflict** when you run `git pull origin main` (or GitHub shows
+"This branch has conflicts" on the Pull Request).
+
+How to resolve a simple conflict:
+
+1. Run `git pull origin main` on your branch. Git lists the files with conflicts.
+2. Open the file. Git marks the conflict like this:
+
+   ```
+   <<<<<<< HEAD
+   your version of the lines
+   =======
+   the version from main
+   >>>>>>> main
+   ```
+
+3. Edit the file so it contains the correct final text and delete the three marker lines
+   (`<<<<<<<`, `=======`, `>>>>>>>`). IntelliJ IDEA can also do this with
+   *Git -> Resolve Conflicts*.
+4. Check that the project still compiles and the tests pass: `./mvnw test`
+5. Save the result:
+
+   ```bash
+   git add .
+   git commit -m "Resolve merge conflict with main"
+   git push origin feature/your-branch
+   ```
+
+To avoid conflicts: pull `main` often, keep each Pull Request small, and tell the team
+which files you are working on.
 
 ## Screenshots
 
-Screenshots of the running application are stored in the [screenshots](screenshots/) folder.
+Screenshots of the running application (PostgreSQL 16, `library_db`) are stored in the
+[screenshots](screenshots/) folder.
+
+![Home page](screenshots/01-home.png)
+
+**Application pages**
 
 | Page | Screenshot |
 |---|---|
-| Home page | `screenshots/home.png` |
-| Books list | `screenshots/books.png` |
-| Add / edit book | `screenshots/book-form.png` |
-| Book details | `screenshots/book-details.png` |
-| Categories | `screenshots/categories.png` |
-| Validation errors | `screenshots/validation.png` |
+| Home page | [01-home.png](screenshots/01-home.png) |
+| Books list | [02-books-list.jpeg](screenshots/02-books-list.jpeg) |
+| Search by author | [03-books-search.jpeg](screenshots/03-books-search.jpeg) |
+| Book details | [04-book-detail.jpeg](screenshots/04-book-detail.jpeg) |
+| Add book | [05-book-add.jpeg](screenshots/05-book-add.jpeg) |
+| Mark as borrowed | [06-book-availability.jpeg](screenshots/06-book-availability.jpeg) |
+| Validation: empty title | [07-book-validation-empty-title.jpeg](screenshots/07-book-validation-empty-title.jpeg) |
+| Validation: duplicate ISBN | [08-book-validation-duplicate-isbn.jpeg](screenshots/08-book-validation-duplicate-isbn.jpeg) |
+| Categories list | [09-categories-list.jpeg](screenshots/09-categories-list.jpeg) |
+| Add category | [10-category-add.jpeg](screenshots/10-category-add.jpeg) |
+| Deleting a category with books is blocked | [11-category-delete-blocked.jpeg](screenshots/11-category-delete-blocked.jpeg) |
+| Move books and delete category | [12-category-move-and-delete.jpeg](screenshots/12-category-move-and-delete.jpeg) |
+| Error 404 (`/books/999`) | [13-error-404.png](screenshots/13-error-404.png) |
+| Error 400 (`/books/abc`) | [14-error-400.png](screenshots/14-error-400.png) |
+
+**Database**
+
+| What | Screenshot |
+|---|---|
+| Tables in pgAdmin | [pgadmin-tables.png](screenshots/pgadmin-tables.png) |
+| Data of the books table | [pgadmin-books-data.png](screenshots/pgadmin-books-data.png) |
+| INNER JOIN books and categories | [pgadmin-join-query.png](screenshots/pgadmin-join-query.png) |
+| Foreign key blocks deleting a category | [pgadmin-fk-error.png](screenshots/pgadmin-fk-error.png) |
+| `database/sql-examples.sql` run with psql | [15.1](screenshots/15.1-sql-examples.png), [15.2](screenshots/15.2-sql-examples.png), [15.3](screenshots/15.3-sql-examples.png) |
 
 ## Testing
 
@@ -262,20 +346,36 @@ Run the tests:
 
 The tests use an in-memory H2 database, so they do not need PostgreSQL and do not change `library_db`.
 
-### Manual test checklist
+Result of `./mvnw clean test` (8 December 2026): **10 tests run, 0 failures, 0 errors**
+(5 in `BookServiceTest`, 5 in `LibraryIntegrationTest`).
 
-- [ ] Application starts and connects to PostgreSQL
-- [ ] Home page shows the number of books and categories
-- [ ] Books list shows the sample books
-- [ ] Add a book; empty title/author shows an error
-- [ ] Add a book with an existing ISBN shows an error
-- [ ] Edit and delete a book
-- [ ] Search by title and by author
-- [ ] Mark a book as borrowed / available
-- [ ] Add, edit and delete a category
-- [ ] Deleting a category with books shows an error; moving the books and deleting works
-- [ ] `/books/999` shows a 404 error page, `/books/abc` shows a 400 error page
-- [ ] `GET /api/books` returns JSON
+### Manual tests
+
+The application was tested by hand on PostgreSQL 16 with the database `library_db`
+(8 December 2026). The browser tests were done by Manuel Vazhakal, the database tests in
+pgAdmin by Jishnu Krishna Menon (see also [docs/database-presentation.md](docs/database-presentation.md)).
+Aron Palamoottil Biju ran the final check of all pages, the book and category CRUD and the JSON API.
+
+| Check | Result | Screenshot |
+|---|---|---|
+| Application starts, tables are created, Hibernate validation passes | Passed | - |
+| Home page shows the number of books and categories | Passed | 01 |
+| Books list shows the sample books | Passed | 02 |
+| Search by title and by author | Passed | 03 |
+| View one book | Passed | 04 |
+| Add a book | Passed | 05 |
+| Mark a book as borrowed / available | Passed | 06 |
+| Empty title shows an error | Passed | 07 |
+| Existing ISBN shows an error | Passed | 08 |
+| Add a category | Passed | 10 |
+| Deleting a category with books shows an error | Passed | 11 |
+| Moving the books and deleting the category works | Passed | 12 |
+| `/books/999` shows a 404 page, `/books/abc` shows a 400 page | Passed | 13, 14 |
+| Foreign key, UNIQUE and NOT NULL constraints in PostgreSQL | Passed | pgadmin-fk-error |
+| All statements in `database/sql-examples.sql` | Passed | 15.1 - 15.3 |
+| Edit and delete a book | Passed | - |
+| Edit a category, delete an empty category | Passed | - |
+| `GET /api/books` returns JSON (also search and 404 for a missing book) | Passed | - |
 
 ## Project limitations
 
