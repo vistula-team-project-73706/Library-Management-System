@@ -152,8 +152,9 @@ Library-Management-System/
 │   └── data.sql             Sample data
 ├── src/test/                JUnit tests
 ├── database/                schema.sql, sql-examples.sql
-├── docs/                    architecture.md, database-design.md
-├── screenshots/
+├── docs/                    architecture.md, database-design.md, database-presentation.md
+├── screenshots/             Screenshots of the application and of pgAdmin / psql
+├── presentation/            Slides and images for the team presentation
 ├── application-local.properties.example
 ├── pom.xml
 └── README.md
@@ -211,26 +212,86 @@ Then open **http://localhost:8080** in the browser.
 
 ## GitHub collaboration
 
-One shared repository: `Library-Management-System`.
+The team uses one shared repository:
+https://github.com/vistula-team-project-73706/Library-Management-System
+
+Aron created the repository and added Jishnu and Manuel as collaborators
+(Settings -> Collaborators -> Add people). Each student uses their own GitHub account.
+
+### Branches
+
+| Branch | Used by | Purpose |
+|---|---|---|
+| `main` | everyone | Working, tested version of the project |
+| `feature/mvc` | Aron | Controllers, services, Thymeleaf pages, README |
+| `feature/database` | Jishnu | Tables, SQL, database documentation |
+| `feature/jpa` | Manuel | Repositories, JPA, transactions, testing |
+
+### Daily workflow
 
 ```bash
-# first time
-git clone REPOSITORY_URL
+# first time only: download the project
+git clone https://github.com/vistula-team-project-73706/Library-Management-System.git
 cd Library-Management-System
 
-# before starting work
-git checkout main
+# 1. before starting work: switch to your branch and get the latest main
+git checkout feature/your-branch
 git pull origin main
-git checkout -b feature/your-branch      # or: git checkout feature/your-branch
 
-# after finishing a piece of work
+# 2. make your changes, then save them in a commit
 git add .
 git commit -m "Describe the changes"
-git push -u origin feature/your-branch
+
+# 3. upload the branch to GitHub
+git push origin feature/your-branch
 ```
 
-Then open a **Pull Request** on GitHub, ask a team member to review it, and merge it into `main`
-after approval. Branches used: `feature/mvc`, `feature/database`, `feature/jpa`.
+Then:
+
+4. On GitHub, open a **Pull Request** from your branch into `main`.
+5. Another team member reviews the changes ("Files changed" tab) and leaves comments if needed.
+6. After approval, the Pull Request is merged into `main`.
+
+### Pull Request or direct push?
+
+- Use a **Pull Request** for every change to the code, the database files or the documentation.
+  Someone else checks the change before it reaches `main`, so `main` always works.
+- Never push directly to `main`. Never commit `application-local.properties` or passwords.
+
+### What happens if two people edit the same file?
+
+Git can combine changes in **different parts** of the same file automatically.
+If two people change **the same lines**, Git cannot decide which version is correct and
+reports a **merge conflict** when you run `git pull origin main` (or GitHub shows
+"This branch has conflicts" on the Pull Request).
+
+How to resolve a simple conflict:
+
+1. Run `git pull origin main` on your branch. Git lists the files with conflicts.
+2. Open the file. Git marks the conflict like this:
+
+   ```
+   <<<<<<< HEAD
+   your version of the lines
+   =======
+   the version from main
+   >>>>>>> main
+   ```
+
+3. Edit the file so it contains the correct final text and delete the three marker lines
+   (`<<<<<<<`, `=======`, `>>>>>>>`). IntelliJ IDEA can also do this with
+   *Git -> Resolve Conflicts*.
+4. Check that the project still compiles and the tests pass: `./mvnw test`
+5. Save the result:
+
+   ```bash
+   git add .
+   git commit -m "Resolve merge conflict with main"
+   git push origin feature/your-branch
+   ```
+
+To avoid conflicts: pull `main` often, keep each Pull Request small, and tell the team
+which files you are working on.
 
 ## Screenshots
 
