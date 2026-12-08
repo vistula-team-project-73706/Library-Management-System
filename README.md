@@ -152,7 +152,7 @@ Library-Management-System/
 │   └── data.sql             Sample data
 ├── src/test/                JUnit tests
 ├── database/                schema.sql, sql-examples.sql
-├── docs/                    architecture.md, database-design.md, database-presentation.md
+├── docs/                    architecture.md, database-design.md, presentation notes
 ├── screenshots/             Screenshots of the application and of pgAdmin / psql
 ├── presentation/            Slides and images for the team presentation
 ├── application-local.properties.example
@@ -309,13 +309,15 @@ Screenshots of the running application (PostgreSQL 16, `library_db`) are stored 
 | Search by author | [03-books-search.jpeg](screenshots/03-books-search.jpeg) |
 | Book details | [04-book-detail.jpeg](screenshots/04-book-detail.jpeg) |
 | Add book | [05-book-add.jpeg](screenshots/05-book-add.jpeg) |
+| Edit book | [16-book-edit-form.png](screenshots/16-book-edit-form.png) |
 | Mark as borrowed | [06-book-availability.jpeg](screenshots/06-book-availability.jpeg) |
 | Validation: empty title | [07-book-validation-empty-title.jpeg](screenshots/07-book-validation-empty-title.jpeg) |
 | Validation: duplicate ISBN | [08-book-validation-duplicate-isbn.jpeg](screenshots/08-book-validation-duplicate-isbn.jpeg) |
 | Categories list | [09-categories-list.jpeg](screenshots/09-categories-list.jpeg) |
 | Add category | [10-category-add.jpeg](screenshots/10-category-add.jpeg) |
 | Deleting a category with books is blocked | [11-category-delete-blocked.jpeg](screenshots/11-category-delete-blocked.jpeg) |
-| Move books and delete category | [12-category-move-and-delete.jpeg](screenshots/12-category-move-and-delete.jpeg) |
+| Move books and delete category (form) | [12-category-move-and-delete.jpeg](screenshots/12-category-move-and-delete.jpeg) |
+| Move books and delete category (result) | [17-category-move-and-delete-result.png](screenshots/17-category-move-and-delete-result.png) |
 | Error 404 (`/books/999`) | [13-error-404.png](screenshots/13-error-404.png) |
 | Error 400 (`/books/abc`) | [14-error-400.png](screenshots/14-error-400.png) |
 
@@ -369,11 +371,11 @@ Aron Palamoottil Biju ran the final check of all pages, the book and category CR
 | Existing ISBN shows an error | Passed | 08 |
 | Add a category | Passed | 10 |
 | Deleting a category with books shows an error | Passed | 11 |
-| Moving the books and deleting the category works | Passed | 12 |
+| Moving the books and deleting the category works | Passed | 12, 17 |
 | `/books/999` shows a 404 page, `/books/abc` shows a 400 page | Passed | 13, 14 |
 | Foreign key, UNIQUE and NOT NULL constraints in PostgreSQL | Passed | pgadmin-fk-error |
 | All statements in `database/sql-examples.sql` | Passed | 15.1 - 15.3 |
-| Edit and delete a book | Passed | - |
+| Edit and delete a book | Passed | 16 |
 | Edit a category, delete an empty category | Passed | - |
 | `GET /api/books` returns JSON (also search and 404 for a missing book) | Passed | - |
 
