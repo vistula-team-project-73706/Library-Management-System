@@ -154,7 +154,7 @@ Library-Management-System/
 ├── database/                schema.sql, sql-examples.sql
 ├── docs/                    architecture.md, database-design.md, presentation notes
 ├── screenshots/             Screenshots of the application and of pgAdmin / psql
-├── presentation/            Slides and images for the team presentation
+├── presentation/            Final presentation slides (.pptx with speaker notes)
 ├── application-local.properties.example
 ├── pom.xml
 └── README.md
