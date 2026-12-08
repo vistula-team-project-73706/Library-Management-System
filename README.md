@@ -234,16 +234,39 @@ after approval. Branches used: `feature/mvc`, `feature/database`, `feature/jpa`.
 
 ## Screenshots
 
-Screenshots of the running application are stored in the [screenshots](screenshots/) folder.
+Screenshots of the running application (PostgreSQL 16, `library_db`) are stored in the
+[screenshots](screenshots/) folder.
+
+![Home page](screenshots/01-home.png)
+
+**Application pages**
 
 | Page | Screenshot |
 |---|---|
-| Home page | `screenshots/home.png` |
-| Books list | `screenshots/books.png` |
-| Add / edit book | `screenshots/book-form.png` |
-| Book details | `screenshots/book-details.png` |
-| Categories | `screenshots/categories.png` |
-| Validation errors | `screenshots/validation.png` |
+| Home page | [01-home.png](screenshots/01-home.png) |
+| Books list | [02-books-list.jpeg](screenshots/02-books-list.jpeg) |
+| Search by author | [03-books-search.jpeg](screenshots/03-books-search.jpeg) |
+| Book details | [04-book-detail.jpeg](screenshots/04-book-detail.jpeg) |
+| Add book | [05-book-add.jpeg](screenshots/05-book-add.jpeg) |
+| Mark as borrowed | [06-book-availability.jpeg](screenshots/06-book-availability.jpeg) |
+| Validation: empty title | [07-book-validation-empty-title.jpeg](screenshots/07-book-validation-empty-title.jpeg) |
+| Validation: duplicate ISBN | [08-book-validation-duplicate-isbn.jpeg](screenshots/08-book-validation-duplicate-isbn.jpeg) |
+| Categories list | [09-categories-list.jpeg](screenshots/09-categories-list.jpeg) |
+| Add category | [10-category-add.jpeg](screenshots/10-category-add.jpeg) |
+| Deleting a category with books is blocked | [11-category-delete-blocked.jpeg](screenshots/11-category-delete-blocked.jpeg) |
+| Move books and delete category | [12-category-move-and-delete.jpeg](screenshots/12-category-move-and-delete.jpeg) |
+| Error 404 (`/books/999`) | [13-error-404.png](screenshots/13-error-404.png) |
+| Error 400 (`/books/abc`) | [14-error-400.png](screenshots/14-error-400.png) |
+
+**Database**
+
+| What | Screenshot |
+|---|---|
+| Tables in pgAdmin | [pgadmin-tables.png](screenshots/pgadmin-tables.png) |
+| Data of the books table | [pgadmin-books-data.png](screenshots/pgadmin-books-data.png) |
+| INNER JOIN books and categories | [pgadmin-join-query.png](screenshots/pgadmin-join-query.png) |
+| Foreign key blocks deleting a category | [pgadmin-fk-error.png](screenshots/pgadmin-fk-error.png) |
+| `database/sql-examples.sql` run with psql | [15.1](screenshots/15.1-sql-examples.png), [15.2](screenshots/15.2-sql-examples.png), [15.3](screenshots/15.3-sql-examples.png) |
 
 ## Testing
 
@@ -262,20 +285,35 @@ Run the tests:
 
 The tests use an in-memory H2 database, so they do not need PostgreSQL and do not change `library_db`.
 
-### Manual test checklist
+Result of `./mvnw clean test` (8 December 2026): **10 tests run, 0 failures, 0 errors**
+(5 in `BookServiceTest`, 5 in `LibraryIntegrationTest`).
 
-- [ ] Application starts and connects to PostgreSQL
-- [ ] Home page shows the number of books and categories
-- [ ] Books list shows the sample books
-- [ ] Add a book; empty title/author shows an error
-- [ ] Add a book with an existing ISBN shows an error
-- [ ] Edit and delete a book
-- [ ] Search by title and by author
-- [ ] Mark a book as borrowed / available
-- [ ] Add, edit and delete a category
-- [ ] Deleting a category with books shows an error; moving the books and deleting works
-- [ ] `/books/999` shows a 404 error page, `/books/abc` shows a 400 error page
-- [ ] `GET /api/books` returns JSON
+### Manual tests
+
+The application was tested by hand on PostgreSQL 16 with the database `library_db`
+(8 December 2026). The browser tests were done by Manuel Vazhakal, the database tests in
+pgAdmin by Jishnu Krishna Menon (see also [docs/database-presentation.md](docs/database-presentation.md)).
+
+| Check | Result | Screenshot |
+|---|---|---|
+| Application starts, tables are created, Hibernate validation passes | Passed | - |
+| Home page shows the number of books and categories | Passed | 01 |
+| Books list shows the sample books | Passed | 02 |
+| Search by title and by author | Passed | 03 |
+| View one book | Passed | 04 |
+| Add a book | Passed | 05 |
+| Mark a book as borrowed / available | Passed | 06 |
+| Empty title shows an error | Passed | 07 |
+| Existing ISBN shows an error | Passed | 08 |
+| Add a category | Passed | 10 |
+| Deleting a category with books shows an error | Passed | 11 |
+| Moving the books and deleting the category works | Passed | 12 |
+| `/books/999` shows a 404 page, `/books/abc` shows a 400 page | Passed | 13, 14 |
+| Foreign key, UNIQUE and NOT NULL constraints in PostgreSQL | Passed | pgadmin-fk-error |
+| All statements in `database/sql-examples.sql` | Passed | 15.1 - 15.3 |
+| Edit and delete a book | Passed | - |
+| Edit a category, delete an empty category | Not tested yet | - |
+| `GET /api/books` returns JSON | Not tested yet | - |
 
 ## Project limitations
 
