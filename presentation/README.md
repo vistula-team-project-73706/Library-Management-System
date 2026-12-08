@@ -34,6 +34,7 @@ or other personal information.
 ## Speaker notes
 
 - Database part: [`../docs/database-presentation.md`](../docs/database-presentation.md)
+- Spring Data JPA and transactions part: [`../docs/jpa-presentation.md`](../docs/jpa-presentation.md)
 
 ## Video
 
