@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${categoryId == null} ? 'Add category - Library Management System' : 'Edit category - Library Management System'">Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="content">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <h2 th:text="${categoryId == null} ? 'Add category' : 'Edit category'">Add category</h2>
+
+    <form th:action="${categoryId == null} ? @{/categories} : @{/categories/{id}(id=${categoryId})}"
+          th:object="${categoryForm}" method="post" class="section form">
+
+        <div class="form-row">
+            <label for="name">Category name *</label>
+            <input type="text" id="name" th:field="*{name}">
+            <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <div class="form-row">
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" rows="3"></textarea>
+            <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </div>
+
+        <div class="form-row">
+            <label></label>
+            <button type="submit" class="button">Save</button>
+            <a th:href="@{/categories}" class="button grey">Cancel</a>
+        </div>
+        <p class="hint">Fields marked with * are required.</p>
+    </form>
+
+    <!-- Only on the edit page, when the category still has books -->
+    <div class="section" th:if="${categoryId != null and bookCount > 0}">
+        <h3>Delete this category</h3>
+        <p th:text="'This category contains ' + ${bookCount} + ' book(s). Before it can be deleted, the books must be moved to another category.'"></p>
+
+        <form th:if="${!otherCategories.isEmpty()}"
+              th:action="@{/categories/{id}/move-and-delete(id=${categoryId})}" method="post"
+              onsubmit="return confirm('Move all books and delete this category?');">
+            <label for="targetCategoryId">Move books to:</label>
+            <select id="targetCategoryId" name="targetCategoryId">
+                <option th:each="other : ${otherCategories}" th:value="${other.id}" th:text="${other.name}">Other</option>
+            </select>
+            <button type="submit" class="button red">Move books and delete category</button>
+        </form>
+        <p th:if="${otherCategories.isEmpty()}">Create another category first.</p>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Categories - Library Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="content">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <h2>Categories</h2>
+
+    <p><a th:href="@{/categories/new}" class="button">Add category</a></p>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Category name</th>
+            <th>Description</th>
+            <th>Books</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category : ${categories}">
+            <td th:text="${category.id}">1</td>
+            <td th:text="${category.name}">Name</td>
+            <td th:text="${category.description}">Description</td>
+            <td>
+                <a th:href="@{/books(categoryId=${category.id})}" th:text="${bookCounts.get(category.id)}">0</a>
+            </td>
+            <td class="actions">
+                <a th:href="@{/categories/{id}/edit(id=${category.id})}" class="button small">Edit</a>
+                <form th:action="@{/categories/{id}/delete(id=${category.id})}" method="post" class="inline"
+                      onsubmit="return confirm('Are you sure you want to delete this category?');">
+                    <button type="submit" class="button small red">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${categories.isEmpty()}">
+            <td colspan="5">No categories found.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="hint">A category that still contains books cannot be deleted directly.
+        Open "Edit" to move its books to another category first.</p>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

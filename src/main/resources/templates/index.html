@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Library Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="content">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <h2>Welcome</h2>
+    <p>This application is used to manage the books and categories of a small library.</p>
+
+    <div class="section">
+        <h3>Library statistics</h3>
+        <table class="data-table stats-table">
+            <tr>
+                <th>Total number of books</th>
+                <td th:text="${bookCount}">0</td>
+            </tr>
+            <tr>
+                <th>Available books</th>
+                <td th:text="${availableCount}">0</td>
+            </tr>
+            <tr>
+                <th>Borrowed books</th>
+                <td th:text="${bookCount - availableCount}">0</td>
+            </tr>
+            <tr>
+                <th>Total number of categories</th>
+                <td th:text="${categoryCount}">0</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>Main sections</h3>
+        <ul>
+            <li><a th:href="@{/books}">View all books</a> - search, view, edit and delete books</li>
+            <li><a th:href="@{/books/new}">Add a new book</a></li>
+            <li><a th:href="@{/categories}">View all categories</a></li>
+            <li><a th:href="@{/categories/new}">Add a new category</a></li>
+        </ul>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

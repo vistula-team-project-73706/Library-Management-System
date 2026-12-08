@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book details - Library Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="content">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <h2>Book details</h2>
+
+    <table class="data-table details-table">
+        <tr><th>Book ID</th><td th:text="${book.id}">1</td></tr>
+        <tr><th>Title</th><td th:text="${book.title}">Title</td></tr>
+        <tr><th>Author</th><td th:text="${book.author}">Author</td></tr>
+        <tr><th>ISBN</th><td th:text="${book.isbn}">ISBN</td></tr>
+        <tr><th>Publication year</th><td th:text="${book.publicationYear != null ? book.publicationYear : '-'}">2020</td></tr>
+        <tr>
+            <th>Category</th>
+            <td><a th:href="@{/books(categoryId=${book.category.id})}" th:text="${book.category.name}">Category</a></td>
+        </tr>
+        <tr>
+            <th>Availability</th>
+            <td>
+                <span th:if="${book.available}" class="status available">Available</span>
+                <span th:unless="${book.available}" class="status borrowed">Borrowed</span>
+            </td>
+        </tr>
+    </table>
+
+    <p class="actions">
+        <a th:href="@{/books/{id}/edit(id=${book.id})}" class="button">Edit</a>
+
+        <form th:action="@{/books/{id}/availability(id=${book.id})}" method="post" class="inline">
+            <button type="submit" class="button grey"
+                    th:text="${book.available} ? 'Mark as borrowed' : 'Mark as available'">Change availability</button>
+        </form>
+
+        <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" class="inline"
+              onsubmit="return confirm('Are you sure you want to delete this book?');">
+            <button type="submit" class="button red">Delete</button>
+        </form>
+
+        <a th:href="@{/books}" class="button grey">Back to list</a>
+    </p>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

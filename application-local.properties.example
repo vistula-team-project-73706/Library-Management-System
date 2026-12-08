@@ -1,0 +1,8 @@
+# Copy this file and name the copy:  application-local.properties
+# (keep it in the project root folder, next to pom.xml)
+# Then write your own PostgreSQL password below.
+# application-local.properties is in .gitignore, so your password is never pushed to GitHub.
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/library_db
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_POSTGRES_PASSWORD

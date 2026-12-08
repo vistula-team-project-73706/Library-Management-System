@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books - Library Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="content">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <h2 th:if="${selectedCategory == null}">Books</h2>
+    <h2 th:if="${selectedCategory != null}" th:text="'Books in category: ' + ${selectedCategory.name}">Books</h2>
+
+    <!-- Search form: sends GET /books?keyword=...&searchBy=... -->
+    <div class="section">
+        <form th:action="@{/books}" method="get">
+            <label for="keyword">Search:</label>
+            <input type="text" id="keyword" name="keyword" th:value="${keyword}">
+            <label for="searchBy">by</label>
+            <select id="searchBy" name="searchBy">
+                <option value="title" th:selected="${searchBy == 'title'}">Title</option>
+                <option value="author" th:selected="${searchBy == 'author'}">Author</option>
+            </select>
+            <button type="submit" class="button">Search</button>
+            <a th:href="@{/books}" class="button grey">Show all</a>
+        </form>
+    </div>
+
+    <p>
+        <a th:href="@{/books/new}" class="button">Add new book</a>
+        <span class="count" th:text="${books.size()} + ' book(s) found'"></span>
+    </p>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Category</th>
+            <th>Availability</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.id}">1</td>
+            <td th:text="${book.title}">Title</td>
+            <td th:text="${book.author}">Author</td>
+            <td th:text="${book.isbn}">ISBN</td>
+            <td th:text="${book.category.name}">Category</td>
+            <td>
+                <span th:if="${book.available}" class="status available">Available</span>
+                <span th:unless="${book.available}" class="status borrowed">Borrowed</span>
+            </td>
+            <td class="actions">
+                <a th:href="@{/books/{id}(id=${book.id})}" class="button small">View</a>
+                <a th:href="@{/books/{id}/edit(id=${book.id})}" class="button small">Edit</a>
+                <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" class="inline"
+                      onsubmit="return confirm('Are you sure you want to delete this book?');">
+                    <button type="submit" class="button small red">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${books.isEmpty()}">
+            <td colspan="7">No books found.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

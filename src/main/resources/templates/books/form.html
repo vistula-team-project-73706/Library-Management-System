@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${bookId == null} ? 'Add book - Library Management System' : 'Edit book - Library Management System'">Book</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="content">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <!-- The same page is used for "Add book" and "Edit book" -->
+    <h2 th:text="${bookId == null} ? 'Add book' : 'Edit book'">Add book</h2>
+
+    <p th:if="${categories.isEmpty()}" class="message error">
+        There are no categories yet. Please <a th:href="@{/categories/new}">add a category</a> first.
+    </p>
+
+    <!-- New book: POST /books      Edit: POST /books/{id} -->
+    <form th:action="${bookId == null} ? @{/books} : @{/books/{id}(id=${bookId})}"
+          th:object="${bookForm}" method="post" class="section form">
+
+        <div class="form-row">
+            <label for="title">Title *</label>
+            <input type="text" id="title" th:field="*{title}">
+            <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </div>
+
+        <div class="form-row">
+            <label for="author">Author *</label>
+            <input type="text" id="author" th:field="*{author}">
+            <span class="field-error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span>
+        </div>
+
+        <div class="form-row">
+            <label for="isbn">ISBN *</label>
+            <input type="text" id="isbn" th:field="*{isbn}" placeholder="e.g. 978-0134685991">
+            <span class="field-error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></span>
+        </div>
+
+        <div class="form-row">
+            <label for="publicationYear">Publication year</label>
+            <input type="number" id="publicationYear" th:field="*{publicationYear}">
+            <span class="field-error" th:if="${#fields.hasErrors('publicationYear')}" th:errors="*{publicationYear}"></span>
+        </div>
+
+        <div class="form-row">
+            <label for="categoryId">Category *</label>
+            <select id="categoryId" th:field="*{categoryId}">
+                <option value="">-- choose a category --</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">Category</option>
+            </select>
+            <span class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+        </div>
+
+        <div class="form-row">
+            <label for="available1">Available</label>
+            <input type="checkbox" id="available1" th:field="*{available}">
+        </div>
+
+        <div class="form-row">
+            <label></label>
+            <button type="submit" class="button">Save</button>
+            <a th:href="${bookId == null} ? @{/books} : @{/books/{id}(id=${bookId})}" class="button grey">Cancel</a>
+        </div>
+        <p class="hint">Fields marked with * are required.</p>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
