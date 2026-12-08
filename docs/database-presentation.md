@@ -117,7 +117,31 @@ duplicate rows.
 - The app checks the same rules before saving (unique ISBN, category exists, category empty
   before delete), so the user sees a friendly message instead of a database error.
 
-## 9. Likely questions
+## 9. Test results (PostgreSQL 16, library_db)
+
+Checked against a real PostgreSQL 16 database with the application running:
+
+| Check | Result |
+|---|---|
+| App starts, tables created by `schema.sql`, Hibernate `validate` passes | OK |
+| Sample data from `data.sql` | 5 categories, 11 books |
+| `\d books` shows PK `books_pkey`, UNIQUE `books_isbn_key`, FK `fk_books_category ... ON DELETE RESTRICT` | OK |
+| `DELETE FROM categories WHERE category_name = 'Programming'` | fails: *violates foreign key constraint "fk_books_category"* (category 1 is still referenced) |
+| INSERT a book with an existing ISBN | fails: *duplicate key value violates unique constraint "books_isbn_key"* |
+| INSERT a book with `category_id = 9999` | fails: *Key (category_id)=(9999) is not present in table "categories"* |
+| All statements in `database/sql-examples.sql` | run without errors; the data is unchanged afterwards (the inserted rows are deleted, the transaction ends with ROLLBACK) |
+
+Result of the LEFT JOIN + GROUP BY example:
+
+| category_name | number_of_books |
+|---|---|
+| Programming | 4 |
+| Databases | 3 |
+| Fiction | 2 |
+| Computer Science | 1 |
+| History | 1 |
+
+## 10. Likely questions
 
 - **Why not store the category name in `books`?** It would be repeated in every row
   (redundancy); renaming a category would mean updating many rows. With a foreign key the name
