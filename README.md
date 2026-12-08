@@ -354,6 +354,7 @@ Result of `./mvnw clean test` (8 December 2026): **10 tests run, 0 failures, 0 e
 The application was tested by hand on PostgreSQL 16 with the database `library_db`
 (8 December 2026). The browser tests were done by Manuel Vazhakal, the database tests in
 pgAdmin by Jishnu Krishna Menon (see also [docs/database-presentation.md](docs/database-presentation.md)).
+Aron Palamoottil Biju ran the final check of all pages, the book and category CRUD and the JSON API.
 
 | Check | Result | Screenshot |
 |---|---|---|
@@ -373,8 +374,8 @@ pgAdmin by Jishnu Krishna Menon (see also [docs/database-presentation.md](docs/d
 | Foreign key, UNIQUE and NOT NULL constraints in PostgreSQL | Passed | pgadmin-fk-error |
 | All statements in `database/sql-examples.sql` | Passed | 15.1 - 15.3 |
 | Edit and delete a book | Passed | - |
-| Edit a category, delete an empty category | Not tested yet | - |
-| `GET /api/books` returns JSON | Not tested yet | - |
+| Edit a category, delete an empty category | Passed | - |
+| `GET /api/books` returns JSON (also search and 404 for a missing book) | Passed | - |
 
 ## Project limitations
 
