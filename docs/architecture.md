@@ -146,6 +146,26 @@ DELETE FROM categories WHERE category_id = :oldCategoryId;
 Both statements are one transaction: if the `DELETE` fails, the `UPDATE` is rolled back as
 well (atomicity), so the books are never left in an inconsistent state.
 
+Spring starts the transaction when the method is called. If the method finishes normally,
+Spring sends `COMMIT`; if a runtime exception is thrown, Spring sends `ROLLBACK`.
+`@Transactional` is placed on the service method and not on the repository, because one
+business operation uses several repository calls that must succeed or fail together.
+
+### ACID
+
+A database transaction has four properties, called ACID:
+
+| Property | Meaning | Example in this project |
+|---|---|---|
+| **Atomicity** | All statements of a transaction are saved, or none of them. | `moveBooksAndDelete()`: the `UPDATE` of the books and the `DELETE` of the category are saved together or rolled back together. |
+| **Consistency** | A transaction takes the database from one valid state to another; no constraint is broken. | Primary keys, `UNIQUE` ISBN, `NOT NULL` columns and the foreign key `fk_books_category` are always valid after every change. |
+| **Isolation** | Transactions running at the same time do not see each other's unfinished changes. | While books are being moved, another user opening `/books` sees the old state until `COMMIT` (PostgreSQL default level: READ COMMITTED). |
+| **Durability** | After `COMMIT`, the change is permanent, even after a crash or restart. | PostgreSQL writes every committed change to its write-ahead log (WAL) on disk; a new book is still there after restarting the app and the database. |
+
+The same idea can be shown in plain SQL with `BEGIN` ... `ROLLBACK` (section 8 of
+[`../database/sql-examples.sql`](../database/sql-examples.sql)).
+More details: [`jpa-presentation.md`](jpa-presentation.md).
+
 ## 11. Error handling
 
 | Situation | Web pages | REST API |
